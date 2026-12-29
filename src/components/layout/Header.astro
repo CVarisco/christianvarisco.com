@@ -9,9 +9,10 @@ interface Props {
     links: Array<{ label: string; href: string }>;
     cta: { label: string; href: string };
   };
+  singleLanguage?: boolean;
 }
 
-const { lang, currentPath, navigation } = Astro.props;
+const { lang, currentPath, navigation, singleLanguage = false } = Astro.props;
 ---
 
 <header class="header">
@@ -33,9 +34,11 @@ const { lang, currentPath, navigation } = Astro.props;
 
       <!-- Right side: Language Switcher + CTA + Mobile Menu -->
       <div class="nav-right">
-        <div class="language-switcher-desktop">
-          <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
-        </div>
+        {!singleLanguage && (
+          <div class="language-switcher-desktop">
+            <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
+          </div>
+        )}
         <a
           href={navigation.cta.href}
           class="cta-button"
@@ -63,9 +66,11 @@ const { lang, currentPath, navigation } = Astro.props;
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="mobile-menu hidden">
     <div class="mobile-menu-content">
-      <div class="mobile-language-switcher">
-        <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
-      </div>
+      {!singleLanguage && (
+        <div class="mobile-language-switcher">
+          <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
+        </div>
+      )}
       {navigation.links.map(link => (
         <a href={link.href} class="mobile-nav-link">
           {link.label}

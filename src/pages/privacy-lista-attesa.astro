@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import { getTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n';
+
+// ============================================================
+// DATI DA COMPLETARE
+// Sostituisci ogni `null` con il testo definitivo tra virgolette,
+// es. ragioneSociale: 'Nome Azienda S.r.l.'
+// Finché un valore è `null` la pagina mostra il segnaposto evidenziato.
+// ============================================================
+const dati: Record<string, string | null> = {
+  ragioneSociale: null,     // [RAGIONE SOCIALE]
+  partitaIva: null,         // [NUMERO]
+  indirizzo: null,          // [INDIRIZZO]
+  mail: null,               // [MAIL]
+  servizioMail: null,       // [NOME E PAESE, oppure: «lo indicherò qui prima della prima mail»]
+  conservazione: null,      // [24 MESI], es. '24 mesi'
+  dataPubblicazione: null,  // [DATA DI PUBBLICAZIONE], es. 'G mese AAAA'
+};
+// ============================================================
+
+const lang: Lang = 'it';
+const currentPath = Astro.url.pathname;
+
+const site = getTranslations(lang, 'site');
+const navigation = getTranslations(lang, 'navigation');
+
+const seo = {
+  title: 'Informativa privacy: lista d’attesa di «Senza Filtri» | Christian Varisco',
+  description:
+    'Informativa privacy della lista d’attesa di «Senza Filtri»: quali dati raccolgo, perché li uso, per quanto li tengo e quali sono i tuoi diritti.',
+};
+
+const mailHref = dati.mail ? `mailto:${dati.mail}` : undefined;
+---
+
+<BaseLayout lang={lang} seo={seo} noindex singleLanguage>
+  <Header
+    lang={lang}
+    currentPath={currentPath}
+    navigation={navigation}
+    singleLanguage
+  />
+
+  <main class="privacy-page">
+    <div class="container">
+      <article class="privacy-content">
+        <h1>Informativa privacy: lista d’attesa di «Senza Filtri»</h1>
+
+        <p class="privacy-intro">
+          Questa pagina spiega cosa faccio con i dati che mi lasci nel modulo della lista d’attesa di «Senza Filtri».
+        </p>
+
+        <section>
+          <h2>Chi tratta i tuoi dati</h2>
+          <p>
+            Il titolare del trattamento è <Placeholder value={dati.ragioneSociale} label="RAGIONE SOCIALE" />, partita IVA <Placeholder value={dati.partitaIva} label="NUMERO" />, con sede in <Placeholder value={dati.indirizzo} label="INDIRIZZO" />. Per qualsiasi cosa sui tuoi dati scrivi a <Placeholder value={dati.mail} label="MAIL" href={mailHref} />.
+          </p>
+        </section>
+
+        <section>
+          <h2>Quali dati raccolgo</h2>
+          <ul>
+            <li><strong>Obbligatori:</strong> la tua mail e cosa fai oggi (dipendente, in proprio, con una startup o un’azienda, altro).</li>
+            <li><strong>Facoltativi:</strong> la decisione di lavoro su cui sei fermo, se hai una scadenza, cosa ti interessa tra consulenza e percorso di gruppo, se posso scriverti per una chiamata.</li>
+            <li><strong>La data e l’ora dell’invio</strong>, che mi servono per dimostrare che mi hai dato il consenso.</li>
+          </ul>
+          <p>
+            Senza i dati obbligatori non posso metterti in lista. Se non rispondi alle domande facoltative non cambia niente. Ti chiedo di non scrivere nomi di altre persone o di aziende, né informazioni delicate come quelle sulla salute.
+          </p>
+        </section>
+
+        <section>
+          <h2>Perché li uso</h2>
+          <ul>
+            <li>Per scriverti quando ci sono novità su consulenze e percorso di gruppo.</li>
+            <li>Per proporti una chiamata di 20 minuti, solo se mi hai detto sì.</li>
+            <li>Per capire quali problemi tornano più spesso e costruire consulenze e percorso su quelli.</li>
+          </ul>
+          <p>
+            La base giuridica è il consenso che mi dai spuntando la casella nel modulo (art. 6, par. 1, lett. a del GDPR). Puoi revocarlo quando vuoi, dal link in ogni mail o scrivendomi. La revoca non tocca quello che è stato fatto prima.
+          </p>
+        </section>
+
+        <section>
+          <h2>Chi altro li vede</h2>
+          <p>
+            Non vendo i tuoi dati e non li passo ad altri perché ti facciano pubblicità. Passano però dagli strumenti che uso, che li trattano per conto mio:
+          </p>
+          <ul>
+            <li><strong>Tally</strong> (Tally BV, Gent, Belgio), per il modulo. Le risposte sono conservate in Europa.</li>
+            <li><strong>Il servizio con cui mando le mail:</strong> <Placeholder value={dati.servizioMail} label="NOME E PAESE, oppure: «lo indicherò qui prima della prima mail»" />.</li>
+          </ul>
+          <p>
+            Se uno di questi servizi porta i dati fuori dallo Spazio economico europeo, lo scrivo qui insieme alle garanzie previste dal GDPR.
+          </p>
+        </section>
+
+        <section>
+          <h2>Per quanto li tengo</h2>
+          <p>
+            Finché non ti cancelli e comunque non oltre <Placeholder value={dati.conservazione} label="24 MESI" /> dall’ultima mail che ti ho mandato. Se ti cancelli elimino i tuoi dati, e tengo solo quello che serve a dimostrare il consenso e la revoca. Da Tally le copie di sicurezza spariscono entro 90 giorni dalla cancellazione.
+          </p>
+        </section>
+
+        <section>
+          <h2>I tuoi diritti</h2>
+          <p>
+            Puoi chiedermi di vedere i tuoi dati, correggerli, cancellarli, limitarne l’uso o riceverli in un formato leggibile da un altro servizio, e puoi opporti al loro uso. Basta scrivere a <Placeholder value={dati.mail} label="MAIL" href={mailHref} />: ti rispondo entro un mese.
+          </p>
+          <p>
+            Se pensi che li stia trattando male puoi fare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>Decisioni automatiche</h2>
+          <p>
+            Nessuna: non faccio profilazione e non lascio decidere niente a un software.
+          </p>
+        </section>
+
+        <p class="privacy-updated">
+          <em>Ultimo aggiornamento: <Placeholder value={dati.dataPubblicazione} label="DATA DI PUBBLICAZIONE" /></em>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <Footer
+    lang={lang}
+    navigation={navigation}
+    copyright={site.footer.copyright}
+  />
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    padding: var(--spacing-lg) 0 var(--spacing-xl);
+  }
+
+  @media (min-width: 768px) {
+    .privacy-page {
+      padding: var(--spacing-xl) 0 var(--spacing-3xl);
+    }
+  }
+
+  .privacy-content {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    overflow-wrap: break-word;
+  }
+
+  .privacy-content h1 {
+    font-size: clamp(1.75rem, 6vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .privacy-intro {
+    font-size: var(--font-size-lg);
+    line-height: 1.6;
+  }
+
+  .privacy-content h2 {
+    font-size: clamp(1.375rem, 4vw, 1.75rem);
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .privacy-content p {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .privacy-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--spacing-xs);
+  }
+
+  .privacy-content li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: var(--spacing-xxs);
+  }
+
+  .privacy-content li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-accent);
+  }
+
+  .privacy-content strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .privacy-content :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .privacy-content :global(a:hover) {
+    color: var(--color-text-primary);
+  }
+
+  .privacy-updated {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: var(--font-size-sm);
+  }
+</style>
