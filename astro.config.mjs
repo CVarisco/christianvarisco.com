@@ -16,6 +16,10 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      // Pages kept out of the sitemap (they are also marked noindex)
+      filter(page) {
+        return !page.includes('/privacy-lista-attesa/');
+      },
       i18n: {
         defaultLocale: 'it',
         locales: {

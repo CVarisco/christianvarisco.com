@@ -28,9 +28,11 @@ interface Props {
   faqItems?: Array<{ question: string; answer: string }>;
   services?: Array<{ title: string; solution: string }>;
   caseStudy?: CaseStudy;
+  noindex?: boolean;
+  singleLanguage?: boolean;
 }
 
-const { lang, seo, faqItems, services, caseStudy } = Astro.props;
+const { lang, seo, faqItems, services, caseStudy, noindex, singleLanguage } = Astro.props;
 const currentPath = Astro.url.pathname;
 const alternatePaths = getAlternatePath(lang, currentPath);
 ---
@@ -47,6 +49,8 @@ const alternatePaths = getAlternatePath(lang, currentPath);
       ogImage={seo.ogImage}
       lang={lang}
       alternatePaths={alternatePaths}
+      noindex={noindex}
+      singleLanguage={singleLanguage}
     />
 
     <JsonLd
